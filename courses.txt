@@ -1,0 +1,27 @@
+# year|term|course|instructor|credits|specialization (All, or a name from specializations.txt)
+1|Fall|Calculus I|Dr. Hall|4|All
+1|Fall|Intro to Programming|Dr. Omar|3|All
+1|Spring|Calculus II|Dr. Hall|4|All
+1|Spring|Academic Writing|Dr. Reed|3|All
+1|Summer|Physics I|Dr. Nour|3|All
+2|Fall|Data Structures|Dr. Omar|4|All
+2|Fall|Linear Algebra|Dr. Adel|3|All
+2|Spring|Statistics|Dr. Nour|3|All
+2|Spring|Discrete Mathematics|Dr. Hall|3|All
+2|Spring|Computer Organization|Dr. Omar|3|Computer Engineering
+2|Spring|Circuits 1|Dr. Adel|3|Electrical Engineering
+2|Spring|Signals and Systems|Dr. Nour|3|Communications Engineering
+2|Summer|Digital Logic|Dr. Adel|3|All
+3|Fall|Databases|Dr. Omar|4|All
+3|Fall|Operating Systems|Dr. Adel|4|All
+3|Fall|Embedded Systems|Dr. Adel|3|Computer Engineering
+3|Fall|Power Systems|Dr. Hall|3|Electrical Engineering
+3|Fall|Digital Communications|Dr. Nour|3|Communications Engineering
+3|Spring|Software Engineering|Dr. Hall|3|All
+3|Spring|Computer Networks|Dr. Nour|3|All
+3|Summer|Technical Writing|Dr. Reed|2|All
+4|Fall|Graduation Project I|Dr. Nour|3|All
+4|Fall|Machine Learning|Dr. Omar|3|All
+4|Spring|Graduation Project II|Dr. Nour|3|All
+4|Spring|Ethics in Computing|Dr. Reed|2|All
+4|Summer|Cloud Computing|Dr. Adel|3|All

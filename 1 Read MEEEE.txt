@@ -1,0 +1,84 @@
+PLEASE READ THE ENTIR FILE
+
+to recomplile and create the html files, type in the terminal:
+gcc -std=c99 -Wall -Wextra -o year1 year1.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o year2 year2.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o year3 year3.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o year4 year4.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o professor professor.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o admin admin.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o login login.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o transcript transcript.c common.c data.c translate.c
+gcc -std=c99 -Wall -Wextra -o rollover rollover.c common.c data.c translate.c
+./year1
+./year2
+./year3
+./year4
+./admin
+./login
+./professor
+
+ALL C FILES AND TXT FILES MUST BE IN THE SAME FOLDER(before server is created).
+
+if you have questions please contact hamza:>
+
+for database group:
+# means comment. 
+| means seperate.
+Please do not reorder(switch something before and after a seperator) or rename anything
+the database can be corrupted if 2 or more people work on it i the same time
+courses.txt: to change the course and what specialization its available for, please change the credit hours in each course to match our university
+alerts.txt: to change alerts given to students, each alert has an id
+grades.txt: to change grades of each student depending on their id
+professors.txt: to change the professors and their id
+project.txt: to change the progress of the graduation project
+registerations.txt: to change the subjects available to be registered for each student depending on their id
+schedule.txt: to change the time of each subject
+settings.txt: to change the number of required credit hour and max hours per term and to toggle registration
+specialization.txt: to change the available specializations
+students.txt: to change the students, their id, their current year and term and their specialization
+prerequisities.txt: to make certain courses only available only after certain other courses are taken
+alumni.txt: written by rollover for graduates
+
+everything must match exactly and any bad lines will be skipped.
+
+please change the numbers at the start of common.h for abu alhaytham to be able to take more students. ex: MAX_STUDENTS = 256.
+
+for sever group:
+Forms the pages send (what the server must receive)
+Endpoint			Fields													What the server does
+POST /login			role, user_id,password											Success redirects to /student-<id>.html, /professor-<id>.html or /admin.html. Failure redirects to /login.html#error.
+POST /specialization		student_id, specialization										Only for a Year 2, Fall student with none yet. Writes the 5th column of students.txt.
+POST /register			student_id, repeated course	                                                                        Only while registration_open is 1. Rejects an empty choice. Replaces that student's lines for their next term in registrations.txt.
+POST /admin/registration	open (1 or 0)	Admins only. 										Writes registration_open in settings.txt.
+POST /admin/save		id, name, year, term, specialization (Year 2+ only), quiz_<year>_<n>, mid_<year>_<n>, final_<year>_<n>	Admins only. Updates students.txt and grades.txt. <n> is the course's 0-based position in that year's lines in courses.txt.
+POST /admin/alert		student_id, type, message										Admins only. Appends a line to alerts.txt with today's date.
+POST /professor/grades		professor_id, year, course, then quiz_<studentid>, mid_<studentid>, final_<studentid>			Professors only, for subjects they teach. Updates grades.txt only.
+POST /alerts/read	        student_id, alert_id											The logged-in student, for their own alert only. Sets status read.
+POST /admin/alert/resolve	alert_id												Admins only. Sets status resolved.
+POST /admin/alert		student_id, type, message										Now also assigns the next id and status new in alerts.txt.
+POST /admin/courses		rows, then year_<i>, term_<i>, name_<i>, instructor_<i>, credits_<i>, spec_<i>, delete_<i>		Rewrites courses.txt from the submitted rows. Skip rows with an empty name or Delete ticked.
+POST /admin/schedule		rows, then year_<i>, term_<i>, course_<i>, days_<i>, time_<i>, room_<i>, delete_<i>			Rewrites schedule.txt the same way.
+POST /admin/professors		rows, then id_<i>, name_<i>, delete_<i>									Rewrites professors.txt.
+POST /admin/settings		required_credits											Updates settings.txt.
+POST /admin/rollover		confirm=yes                                                                                             Updates every students term to the term after it.
+POST /admin/prerequisites	rows, then course_<i>, requires_<i>, delete_<i>. 							Rewrites prerequisites.txt.												Admins only. Runs rollover --yes (no prompt), then regenerates every page.
+
+for security group:
+login.html is public. student-<id>.html is only for that student, professor-<id>.html only for that professor, and admin.html and everything under /admin/ only for admins.
+Use the logged-in session, never the hidden student_id or professor_id fields, to decide who is acting.
+Check the rules from the table above (specialization once and only in Year 2 Fall, registration only while open, professors only for their own courses).
+Log out is a link to login.html, so the server should end the session when that page is requested. The link is written in write_body_start_with in common.c if you want a different address.
+Passwords are never stored in these files.
+
+for all backend group:
+Every form address is in the code as action='...'. Running grep -n "action='" *.c lists them all.
+Forms come from write_specialization and write_registration (common.c), write_student_form, write_alert_form and write_registration_toggle (admin.c), write_grade_form (professor.c), and login.c.
+File names and the reading code are in load_data and read_records (data.c).
+the gpa calculator doesnt match our univrsity, change it, its located under cumilative_gpa in (common.c) and change the wights on (common.h) in W_MID W_QUIZ W_FINAL
+
+THINGS TO CHANGE GATHERED:
+fill txt files and change numbers in common.h and change the credit hours to match our university
+link everything to a server
+create security for abu alhaitham
+change the gpa calculator and the weights from each type of exam

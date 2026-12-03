@@ -1,0 +1,6 @@
+# id|name (must match the instructor names in courses.txt)
+1|Dr. Hall
+2|Dr. Omar
+3|Dr. Reed
+4|Dr. Adel
+5|Dr. Nour

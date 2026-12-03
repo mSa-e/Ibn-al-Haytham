@@ -1,0 +1,4 @@
+required_credits|69
+registration_open|0  #0:closed 1:open
+max_credits|18 
+language|en

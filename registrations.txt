@@ -1,0 +1,2 @@
+# student id|year|term|course   (the courses a student registered for in that term)
+# example: 2|2|Summer|Digital Logic

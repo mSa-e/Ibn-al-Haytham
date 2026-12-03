@@ -1,0 +1,3 @@
+# id|student id|reason (Absence or Low grades)|date|status (new, read or resolved)|message
+1|2|Absence|2026-11-12|new|You have missed three lectures in a row. Please contact the registrar.
+2|5|Low grades|2026-11-20|read|Your grades in Calculus I are low. Please meet your instructor.

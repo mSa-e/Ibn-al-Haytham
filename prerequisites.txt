@@ -1,0 +1,8 @@
+# course|requires
+Calculus II|Calculus I
+Data Structures|Intro to Programming
+Databases|Data Structures
+Operating Systems|Data Structures
+Machine Learning|Linear Algebra
+Graduation Project II|Graduation Project I
+Discrete Mathematics|Calculus II

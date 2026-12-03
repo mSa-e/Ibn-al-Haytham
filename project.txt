@@ -1,0 +1,5 @@
+# milestone|due|done (1 or 0)
+Project proposal|15 Oct 2026|1
+Progress report|10 Dec 2026|0
+Final report|20 Feb 2027|0
+Presentation|15 May 2027|0

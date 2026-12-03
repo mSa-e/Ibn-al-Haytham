@@ -1,0 +1,7 @@
+# id|name|year|current term|specialization (empty until chosen)
+1|Aya Hassan|1|Fall|
+2|Omar Nabil|2|Spring|Electrical Engineering
+3|Salma Adel|3|Fall|Computer Engineering
+4|Karim Samir|4|Spring|Computer Engineering
+5|Mona Ali|1|Spring|
+6|Layla Khaled|2|Fall|
